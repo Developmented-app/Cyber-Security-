@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Cyber Security & Hacking Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: #080c10;
+            color: #c9d1d9;
+        }
+        .monospace {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #21262d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #30363d;
+        }
+        .terminal-glow {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+        }
+        .scan-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-emerald-500/30 selection:text-emerald-300">
+
+    <!-- HEADER & STATUS BAR -->
+    <header class="border-b border-gray-800 bg-[#0d1117] sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-500 text-black p-2 rounded-lg font-bold shadow-[0_0_15px_rgba(52,211,153,0.4)]">
+                    <i class="fa-solid fa-terminal text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-white tracking-wide flex items-center gap-2">
+                        Cyber Security Educational Hub
+                    </h1>
+                    <p class="text-xs text-emerald-400 monospace">STATUS: ONLINE // SECURITY_LAB_v3.0</p>
+                </div>
+            </div>
+            
+            <!-- Tab Navigation -->
+            <nav class="flex flex-wrap justify-center gap-2">
+                <button onclick="switchTab('terminal')" id="btn-terminal" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 text-black transition-all flex items-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-terminal"></i> Terminal ពិសោធន៍
+                </button>
+                <button onclick="switchTab('tools-lab')" id="btn-tools-lab" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-800 text-gray-300 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-laptop-code"></i> មន្ទីរពិសោធន៍ (Labs)
+                </button>
+                <button onclick="switchTab('knowledge')" id="btn-knowledge" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-800 text-gray-300 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap"></i> បណ្ណាល័យវិជ្ជា
+                </button>
+                <button onclick="switchTab('quiz')" id="btn-quiz" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-800 text-gray-300 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-award"></i> តេស្តសមត្ថភាព (Quiz)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:py-8">
+
+        <!-- TAB 1: TERMINAL SIMULATOR -->
+        <section id="section-terminal" class="tab-content block space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- Instruction Panel -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-5">
+                        <h3 class="text-white font-bold mb-3 border-b border-gray-800 pb-2 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-emerald-400"></i> ពាក្យបញ្ជា terminal គំរូ
+                        </h3>
+                        <p class="text-xs text-gray-400 mb-4 leading-relaxed">
+                            អ្នកអាចវាយពាក្យបញ្ជាខាងក្រោមនេះដោយផ្ទាល់ទៅក្នុង terminal ដើម្បីធ្វើសកម្មភាពពិសោធន៍៖
+                        </p>
+                        <ul class="space-y-3 font-mono text-xs">
+                            <li class="bg-black/50 p-2 rounded border border-gray-800 hover:border-emerald-500/40 cursor-pointer transition-colors" onclick="fillAndRunCmd('help')">
+                                <span class="text-emerald-400 block font-bold">help</span>
+                                <span class="text-gray-500 text-[10px]">បង្ហាញជំនួយទាំងអស់</span>
+                            </li>
+                            <li class="bg-black/50 p-2 rounded border border-gray-800 hover:border-emerald-500/40 cursor-pointer transition-colors" onclick="fillAndRunCmd('ping 192.168.1.1')">
+                                <span class="text-emerald-400 block font-bold">ping [IP]</span>
+                                <span class="text-gray-500 text-[10px]">ពិសោធន៍តេស្តបណ្តាញ</span>
+                            </li>
+                            <li class="bg-black/50 p-2 rounded border border-gray-800 hover:border-emerald-500/40 cursor-pointer transition-colors" onclick="fillAndRunCmd('whois target-system.com')">
+                                <span class="text-emerald-400 block font-bold">whois [Domain]</span>
+                                <span class="text-gray-500 text-[10px]">ស្វែងរកព័ត៌មាន Domain</span>
+                            </li>
+                            <li class="bg-black/50 p-2 rounded border border-gray-800 hover:border-emerald-500/40 cursor-pointer transition-colors" onclick="fillAndRunCmd('scan')">
+                                <span class="text-emerald-400 block font-bold">scan</span>
+                                <span class="text-gray-500 text-[10px]">ស្កេន IP សកម្មក្នុងប្រព័ន្ធ</span>
+                            </li>
+                            <li class="bg-black/50 p-2 rounded border border-gray-800 hover:border-emerald-500/40 cursor-pointer transition-colors" onclick="fillAndRunCmd('exploit 192.168.1.45')">
+                                <span class="text-emerald-400 block font-bold">exploit [IP]</span>
+                                <span class="text-gray-500 text-[10px]">វាយលុកសាកល្បងលើគោលដៅ</span>
+                            </li>
+                            <li class="bg-black/50 p-2 rounded border border-gray-800 hover:border-emerald-500/40 cursor-pointer transition-colors" onclick="fillAndRunCmd('clear')">
+                                <span class="text-emerald-400 block font-bold">clear</span>
+                                <span class="text-gray-500 text-[10px]">លុបដាន ឬសម្អាតអេក្រង់</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Cyber News Ticker -->
+                    <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-5">
+                        <h4 class="text-xs font-bold text-red-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> ព័ត៌មានសុវត្ថិភាពថ្មីៗ
+                        </h4>
+                        <div class="text-xs text-gray-400 leading-relaxed space-y-2">
+                            <p class="border-b border-gray-800 pb-2">⚠️ <strong class="text-white">Ransomware:</strong> ការវាយប្រហារចុងក្រោយបំផុតលើក្រុមហ៊ុនភស្តុភារបានទារប្រាក់ ២លានដុល្លារ។</p>
+                            <p>🔒 <strong class="text-white">Patch Update:</strong> Microsoft ចេញផ្សាយបំណះប្រព័ន្ធការពារបន្ទាន់ដើម្បីការពារទប់ស្កាត់ចន្លោះប្រហោង Zero-Day។</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Console/Terminal Shell -->
+                <div class="lg:col-span-3 flex flex-col space-y-4">
+                    <div class="bg-black border border-gray-800 rounded-xl flex flex-col h-[520px] shadow-2xl relative overflow-hidden terminal-glow">
+                        <!-- Console Header -->
+                        <div class="bg-[#0d1117] border-b border-gray-800 px-4 py-3 flex justify-between items-center">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                                <span class="text-xs text-gray-400 ml-2 monospace">root@cyber-hub:~#</span>
+                            </div>
+                            <span class="text-[10px] bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded monospace">Interactive Shell</span>
+                        </div>
+
+                        <!-- Console Output -->
+                        <div id="main-terminal-output" class="flex-grow p-4 overflow-y-auto monospace text-sm text-emerald-400 space-y-2">
+                            <div class="text-gray-500">🛡️ សូមស្វាគមន៍មកកាន់ប្រព័ន្ធពិសោធន៍សន្តិសុខសាយប័រនិម្មិត v3.0!</div>
+                            <div class="text-gray-500">💡 វាយពាក្យ <span class="text-white font-bold bg-emerald-950 px-1 rounded">help</span> ដើម្បីមើលសេចក្តីណែនាំអំពីបញ្ជាទាំងអស់ ឬជ្រើសរើស commands ពីផ្ទាំងខាងឆ្វេង។</div>
+                            <br>
+                        </div>
+
+                        <!-- Console Input Prompt -->
+                        <div class="bg-[#0d1117] border-t border-gray-800 p-3.5 flex items-center gap-2">
+                            <span class="text-emerald-500 monospace text-sm font-bold">root@cyber-hub:~#</span>
+                            <input type="text" id="main-terminal-input" placeholder="វាយបញ្ជានៅទីនេះ រួចចុច Enter..." class="bg-transparent border-none text-white focus:outline-none flex-grow monospace text-sm placeholder-gray-600" onkeydown="handleMainTerminal(event)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: INTERACTIVE LABS -->
+        <section id="section-tools-lab" class="tab-content hidden space-y-6">
+            <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-6">
+                <h2 class="text-2xl font-bold text-white mb-2 flex items-center gap-3">
+                    <i class="fa-solid fa-laptop-code text-emerald-400"></i> មន្ទីរពិសោធន៍និម្មិត (Vulnerability & Attack Simulator)
+                </h2>
+                <p class="text-gray-400 text-sm mb-6">
+                    សូមជ្រើសរើសប្រធានបទមន្ទីរពិសោធន៍ខាងក្រោម ដើម្បីស្វែងយល់ការអនុវត្តវាយប្រហារនិម្មិត និងស្វែងយល់ពីរបៀបបិទចន្លោះប្រហោងដើម្បីការពារ៖
+                </p>
+
+                <!-- Grid of Labs -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- LAB 1: SQL INJECTION -->
+                    <div class="bg-[#161b22]/50 border border-gray-800 rounded-xl p-5 hover:border-emerald-500/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-amber-400 uppercase bg-amber-950/40 px-2 py-1 rounded border border-amber-900/50">Vulnerability</span>
+                                <i class="fa-solid fa-database text-xl text-amber-400"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">SQL Injection (SQLi)</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                                សិក្សាស្វែងយល់ពីរបៀបដែល Hacker បញ្ចូលកូដទិន្នន័យដើម្បីបោកបញ្ឆោត Database Server និងទាញយកព័ត៌មានសម្ងាត់របស់បុគ្គលិកដោយគ្មានការអនុញ្ញាត។
+                            </p>
+                        </div>
+                        <button onclick="openLab('sqli')" class="w-full py-2.5 bg-amber-600 hover:bg-amber-500 text-black font-bold rounded-lg transition-all text-xs">
+                            <i class="fa-solid fa-flask mr-1"></i> ចូលពិសោធន៍ SQLi
+                        </button>
+                    </div>
+
+                    <!-- LAB 2: METASPLOIT -->
+                    <div class="bg-[#161b22]/50 border border-gray-800 rounded-xl p-5 hover:border-emerald-500/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-red-400 uppercase bg-red-950/40 px-2 py-1 rounded border border-red-900/50">Exploitation</span>
+                                <i class="fa-solid fa-biohazard text-xl text-red-400"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Metasploit RCE Attack</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                                ពិសោធន៍ជាមួយឧបករណ៍ Exploit លំដាប់ថ្នាក់ពិភពលោក ដើម្បីវាយលុកចន្លោះប្រហោងប្រព័ន្ធ និងទទួលបានការគ្រប់គ្រង (Remote Access Web Server)។
+                            </p>
+                        </div>
+                        <button onclick="openLab('metasploit')" class="w-full py-2.5 bg-red-600 hover:bg-red-500 text-black font-bold rounded-lg transition-all text-xs">
+                            <i class="fa-solid fa-flask mr-1"></i> ចូលពិសោធន៍ Metasploit
+                        </button>
+                    </div>
+
+                    <!-- LAB 3: PHISHING LAB -->
+                    <div class="bg-[#161b22]/50 border border-gray-800 rounded-xl p-5 hover:border-emerald-500/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-sky-400 uppercase bg-sky-950/40 px-2 py-1 rounded border border-sky-900/50">Social Engineering</span>
+                                <i class="fa-solid fa-fish text-xl text-sky-400"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Phishing Campaign</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                                ស្វែងយល់យុទ្ធសាស្ត្របោកបញ្ឆោតដោយផ្ញើ Email ក្លែងបន្លំ និងបង្កើតទំព័រ Login ក្លែងក្លាយដើម្បីលួចយកលេខសម្ងាត់ជនរងគ្រោះ។
+                            </p>
+                        </div>
+                        <button onclick="openLab('phishing')" class="w-full py-2.5 bg-sky-600 hover:bg-sky-500 text-black font-bold rounded-lg transition-all text-xs">
+                            <i class="fa-solid fa-flask mr-1"></i> ចូលពិសោធន៍ Phishing
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- DYNAMIC LAB COMPONENT WRAPPER -->
+                <div id="active-lab-wrapper" class="mt-8 border border-gray-800 bg-black/40 rounded-xl p-6 hidden">
+                    <!-- Dynamic Lab Header -->
+                    <div class="flex justify-between items-center border-b border-gray-800 pb-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <div id="lab-icon" class="text-2xl text-emerald-400"></div>
+                            <div>
+                                <h3 id="lab-title" class="text-lg font-bold text-white">ចំណងជើងមន្ទីរពិសោធន៍</h3>
+                                <p id="lab-subtitle" class="text-xs text-gray-500">ស្វែងយល់ការពិសោធន៍ជាក់ស្តែង</p>
+                            </div>
+                        </div>
+                        <button onclick="closeLab()" class="text-xs text-gray-400 hover:text-red-400 transition-all font-semibold">
+                            <i class="fa-solid fa-xmark mr-1"></i> បិទម៉ាស៊ីនពិសោធន៍
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Lab Core Area -->
+                    <div id="lab-core-content">
+                        <!-- JavaScript will inject specific lab UI here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: KNOWLEDGE BASE -->
+        <section id="section-knowledge" class="tab-content hidden space-y-6">
+            <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-6">
+                <h2 class="text-2xl font-bold text-white mb-4 border-b border-gray-800 pb-3 flex items-center gap-3">
+                    <i class="fa-solid fa-book-open text-emerald-400"></i> បណ្ណាល័យវិទ្យាសាស្ត្រ និងសន្តិសុខសាយប័រខ្មែរ
+                </h2>
+                
+                <!-- Category Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left Side Categories -->
+                    <div class="lg:col-span-1 space-y-3">
+                        <button onclick="showDoc('intro')" class="doc-btn w-full text-left p-3 rounded-lg bg-emerald-950/20 text-emerald-400 border border-emerald-800/50 hover:bg-emerald-950/30 transition-all font-semibold text-sm">
+                            📚 ១. សេចក្តីផ្តើមអំពីពិភព Hacking
+                        </button>
+                        <button onclick="showDoc('recon')" class="doc-btn w-full text-left p-3 rounded-lg bg-gray-900 text-gray-300 border border-gray-800 hover:bg-gray-800 transition-all font-semibold text-sm">
+                            🔍 ២. ដំណាក់កាលប្រមូលទិន្នន័យ (Recon)
+                        </button>
+                        <button onclick="showDoc('attacks')" class="doc-btn w-full text-left p-3 rounded-lg bg-gray-900 text-gray-300 border border-gray-800 hover:bg-gray-800 transition-all font-semibold text-sm">
+                            🔥 ៣. វិធីសាស្ត្រវាយប្រហារដ៏គ្រោះថ្នាក់
+                        </button>
+                        <button onclick="showDoc('defense')" class="doc-btn w-full text-left p-3 rounded-lg bg-gray-900 text-gray-300 border border-gray-800 hover:bg-gray-800 transition-all font-semibold text-sm">
+                            🛡️ ៤. យុទ្ធសាស្ត្រការពារសន្តិសុខប្រព័ន្ធ
+                        </button>
+                    </div>
+
+                    <!-- Right Side Content Reader -->
+                    <div class="lg:col-span-2 bg-black/50 border border-gray-800 rounded-xl p-6 min-h-[300px]">
+                        <div id="doc-content-area" class="space-y-4">
+                            <!-- Dynamic Content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: ADVANCED QUIZ & CERTIFICATE -->
+        <section id="section-quiz" class="tab-content hidden space-y-6">
+            <div class="bg-[#0d1117] border border-gray-800 rounded-xl p-6 max-w-3xl mx-auto">
+                
+                <!-- Quiz Intro -->
+                <div id="quiz-starter" class="text-center py-8 space-y-4">
+                    <div class="w-16 h-16 bg-emerald-950 text-emerald-400 border border-emerald-500/30 rounded-full flex items-center justify-center text-3xl mx-auto shadow-lg">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">តេស្តវាស់ស្ទង់សមត្ថភាពផ្នែកសន្តិសុខសាយប័រ</h2>
+                    <p class="text-gray-400 text-sm max-w-lg mx-auto leading-relaxed">
+                        តេស្តនេះមានសំណួរចំនួន ១០ សួរអំពីគោលគំនិតនៃការវាយប្រហារ ឧបករណ៍បច្ចេកទេស និងវិធានការការពារ។ ឆ្លើយឱ្យត្រូវយ៉ាងតិច ៨ សំណួរ ដើម្បីទទួលបានវិញ្ញាបនបត្រផ្លូវការពីប្រព័ន្ធ!
+                    </p>
+                    <button onclick="beginTest()" class="px-8 py-3 bg-emerald-600 hover:bg-emerald-500 text-black font-bold rounded-lg transition-all text-sm uppercase">
+                        ចាប់ផ្តើមធ្វើតេស្តឥឡូវនេះ
+                    </button>
+                </div>
+
+                <!-- Quiz Core UI -->
+                <div id="quiz-core-ui" class="hidden space-y-6">
+                    <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                        <span class="text-xs text-gray-500 uppercase font-semibold">សំណួរទី <span id="quiz-question-index">1</span> នៃ 10</span>
+                        <span class="text-xs text-emerald-400 font-semibold monospace">ពិន្ទុបច្ចុប្បន្ន៖ <span id="quiz-live-score">0</span></span>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 10%;"></div>
+                    </div>
+
+                    <!-- Question & Answers -->
+                    <div class="space-y-4">
+                        <h3 id="quiz-question-text" class="text-base md:text-lg font-bold text-white leading-relaxed">តើសំណួរមានន័យដូចម្តេច?</h3>
+                        <div id="quiz-answers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-4 border-t border-gray-800">
+                        <div id="quiz-explain-box" class="text-xs text-gray-400 hidden max-w-lg leading-relaxed"></div>
+                        <button onclick="advanceQuiz()" id="quiz-next-btn" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-black font-bold rounded-lg transition-all text-xs font-semibold hidden">
+                            សំណួរបន្ទាប់ <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result Dashboard -->
+                <div id="quiz-result-dashboard" class="hidden text-center py-6 space-y-6">
+                    <h2 class="text-2xl font-bold text-white">លទ្ធផលនៃការធ្វើតេស្តរបស់អ្នក</h2>
+                    <div class="text-6xl font-bold monospace text-emerald-400" id="final-score-display">0 / 10</div>
+                    <p id="final-status-msg" class="text-gray-300 text-sm max-w-md mx-auto leading-relaxed"></p>
+
+                    <!-- Printable/Saveable Digital Certificate -->
+                    <div id="quiz-certificate-card" class="hidden border-4 border-dashed border-emerald-500/50 bg-gradient-to-br from-[#0c1f19] to-[#0a0f1d] max-w-2xl mx-auto p-6 md:p-8 rounded-2xl shadow-2xl relative overflow-hidden text-center">
+                        <div class="absolute inset-0 opacity-5 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-shield-cat text-[300px]"></i>
+                        </div>
+                        <div class="border-2 border-emerald-800/40 p-4 md:p-6 rounded-xl">
+                            <span class="text-[10px] text-emerald-400 uppercase tracking-widest monospace block mb-1">វិញ្ញាបនបត្រថ្នាក់សន្តិសុខសាយប័រ</span>
+                            <h3 class="text-white text-xl md:text-2xl font-bold border-b border-emerald-800/50 pb-2 mb-4">មូលដ្ឋានគ្រឹះ ETHICAL HACKING</h3>
+                            <p class="text-xs text-gray-400 mb-1">វិញ្ញាបនបត្រនេះត្រូវបានប្រគល់ជូនទៅកាន់៖</p>
+                            <h4 id="cert-recipient-name" class="text-2xl font-bold text-emerald-300 tracking-wide mb-3 my-2 font-serif">សិក្ខាកាមឆ្នើម</h4>
+                            <p class="text-xs text-gray-300 max-w-lg mx-auto leading-relaxed mb-6">
+                                សម្រាប់ការឆ្លងកាត់ការវាយតម្លៃ និងការបំពេញតេស្តទ្រឹស្តី-ការអនុវត្តរួមទាំងការប្រើប្រាស់ឧបករណ៍ Hacking Tools សំខាន់ៗដោយជោគជ័យ និងប្រកបដោយក្រមសីលធម៌វិជ្ជាជីវៈខ្ពស់បំផុត។
+                            </p>
+                            
+                            <div class="flex flex-col sm:flex-row justify-between items-center text-[10px] text-gray-400 monospace gap-4 pt-4 border-t border-emerald-800/40">
+                                <div>កាលបរិច្ឆេទ៖ ៦ មិថុនា ២០២៦</div>
+                                <div>Verification Code: <span class="text-emerald-400">#CSH-992-SEC</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="cert-form-area" class="space-y-4 max-w-md mx-auto">
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="cert-user-name" placeholder="បញ្ចូលឈ្មោះរបស់អ្នកពិតប្រាកដ" class="flex-grow bg-[#161b22] border border-gray-700 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                            <button onclick="claimCertificate()" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-black font-bold rounded-lg transition-all text-sm shrink-0">
+                                <i class="fa-solid fa-print"></i> បង្ហាញវិញ្ញាបនបត្រ
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-gray-500 leading-relaxed">
+                            បន្ទាប់ពីបំពេញឈ្មោះរួច អ្នកអាចចុច <kbd class="bg-gray-800 px-1 py-0.5 rounded text-white">Ctrl + P</kbd> ឬ <kbd class="bg-gray-800 px-1 py-0.5 rounded text-white">Cmd + P</kbd> ដើម្បីរក្សាទុកឯកសារជា PDF។
+                        </p>
+                    </div>
+
+                    <div class="pt-6">
+                        <button onclick="restartTest()" class="px-5 py-2.5 bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs rounded-lg transition-all">
+                            សាកល្បងតេស្តម្តងទៀត
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-800 bg-[#0d1117] text-gray-500 py-6 text-center text-xs mt-12 space-y-2">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© ២០២៦ មជ្ឈមណ្ឌលអប់រំ និងការពារសន្តិសុខសាយប័រនិម្មិត។</p>
+            <p class="text-gray-600">សាងសង់ឡើងជាលក្ខណៈអន្តរកម្មពិសោធន៍ សម្រាប់ការសិក្សាស្រាវជ្រាវ និងការកសាងចំណេះដឹងសហគមន៍កម្ពុជា។</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT SYSTEM -->
+    <script>
+        // Tab system
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-black');
+                btn.classList.add('hover:bg-gray-800', 'text-gray-300');
+            });
+
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.remove('hover:bg-gray-800', 'text-gray-300');
+            activeBtn.classList.add('bg-emerald-600', 'text-black');
+        }
+
+        // ==========================================
+        // TERMINAL MODULE LOGIC
+        // ==========================================
+        const termOutput = document.getElementById('main-terminal-output');
+        const termInput = document.getElementById('main-terminal-input');
+
+        function appendTermLog(text, type = 'info') {
+            const div = document.createElement('div');
+            const timestamp = new Date().toLocaleTimeString();
+            let color = 'text-emerald-400';
+            let prefix = '[+]';
+
+            switch(type) {
+                case 'error': color = 'text-red-500 font-semibold'; prefix = '[-]'; break;
+                case 'success': color = 'text-emerald-300 font-bold'; prefix = '[✓]'; break;
+                case 'warn': color = 'text-yellow-500'; prefix = '[!]'; break;
+                case 'system': color = 'text-cyan-400'; prefix = '[SYSTEM]'; break;
+                case 'user': color = 'text-gray-300'; prefix = '$'; break;
+            }
+
+            div.className = `${color} monospace text-xs md:text-sm leading-relaxed`;
+            div.innerHTML = `<span class="text-gray-600 mr-2">[${timestamp}]</span> ${prefix} ${text}`;
+            termOutput.appendChild(div);
+            termOutput.scrollTop = termOutput.scrollHeight;
+        }
+
+        function handleMainTerminal(e) {
+            if (e.key === 'Enter') {
+                const rawCmd = termInput.value;
+                const cleanCmd = rawCmd.trim();
+                termInput.value = '';
+
+                if (!cleanCmd) return;
+
+                appendTermLog(rawCmd, 'user');
+                executeCommand(cleanCmd);
+            }
+        }
+
+        function fillAndRunCmd(cmd) {
+            termInput.value = cmd;
+            termInput.focus();
+            // Automatically simulate pressing Enter
+            appendTermLog(cmd, 'user');
+            termInput.value = '';
+            executeCommand(cmd);
+        }
+
+        function executeCommand(cmdText) {
+            const parts = cmdText.split(' ');
+            const baseCmd = parts[0].toLowerCase();
+            const args = parts.slice(1);
+
+            switch(baseCmd) {
+                case 'help':
+                    appendTermLog('ពាក្យបញ្ជាគំរូដែលអាចដំណើរការបាននៅលើប្រព័ន្ធ៖', 'system');
+                    appendTermLog('  - <b class="text-white">help</b> : បង្ហាញជំនួយ និងមគ្គុទ្ទេសក៍ណែនាំ', 'system');
+                    appendTermLog('  - <b class="text-white">ping [IP]</b> : ផ្ញើកញ្ចប់ព័ត៌មាន ICMP ទៅកាន់ឧបករណ៍គោលដៅ', 'system');
+                    appendTermLog('  - <b class="text-white">whois [domain]</b> : ទាញយកព័ត៌មានរបស់ម្ចាស់ Domain', 'system');
+                    appendTermLog('  - <b class="text-white">scan</b> : ស្កេន IP Address និង Port ដែលបើកចំហរក្នុងប្រព័ន្ធ', 'system');
+                    appendTermLog('  - <b class="text-white">exploit [IP]</b> : ដំណើរការវាយលុកសាកល្បងលើគោលដៅជាក់លាក់', 'system');
+                    appendTermLog('  - <b class="text-white">clear</b> : លុបប្រវត្តិនៃ terminal និងព័ត៌មានទាំងអស់', 'system');
+                    break;
+                case 'clear':
+                    termOutput.innerHTML = '';
+                    appendTermLog('Terminal console ត្រូវបានលាងសម្អាតរួចរាល់។', 'system');
+                    break;
+                case 'ping':
+                    if (args.length === 0) {
+                        appendTermLog('របៀបប្រើប្រាស់៖ ping [IP Address ឬ Domain]', 'error');
+                        break;
+                    }
+                    appendTermLog(`កំពុងផ្ញើកញ្ចប់ទិន្នន័យ ICMP Echo ទៅកាន់ ${args[0]} ជាមួយទំហំ 64 bytes:`, 'info');
+                    let pcount = 0;
+                    const interval = setInterval(() => {
+                        appendTermLog(`64 bytes ពី ${args[0]}: icmp_seq=${pcount + 1} ttl=64 time=${Math.floor(Math.random() * 40) + 10} ms`, 'success');
+                        pcount++;
+                        if (pcount >= 4) {
+                            clearInterval(interval);
+                            appendTermLog(`--- ស្ថិតិ PING សម្រាប់ ${args[0]} ---`, 'system');
+                            appendTermLog(`កញ្ចប់ទិន្នន័យ៖ បញ្ជូនទៅ = 4, ទទួលបានមកវិញ = 4, បាត់បង់ = 0% (0% loss)`, 'system');
+                        }
+                    }, 500);
+                    break;
+                case 'whois':
+                    if (args.length === 0) {
+                        appendTermLog('របៀបប្រើប្រាស់៖ whois [domain_name.com]', 'error');
+                        break;
+                    }
+                    appendTermLog(`កំពុងទាញយកព័ត៌មាន WHOIS សម្រាប់ ${args[0]}...`, 'info');
+                    setTimeout(() => {
+                        appendTermLog(`Domain Name: ${args[0].toUpperCase()}`, 'success');
+                        appendTermLog(`Registry Domain ID: 99882214_DOMAIN_COM-VRSN`, 'success');
+                        appendTermLog(`Registrar: Host & Cyber Security Solution Co., Ltd`, 'success');
+                        appendTermLog(`Creation Date: 2020-04-12T10:00:00Z`, 'success');
+                        appendTermLog(`Registrant Country: Cambodia (KH)`, 'success');
+                        appendTermLog(`Name Server: ns1.khmer-shield.com`, 'success');
+                        appendTermLog(`Name Server: ns2.khmer-shield.com`, 'success');
+                    }, 1000);
+                    break;
+                case 'scan':
+                    appendTermLog('កំពុងចាប់ផ្តើមស្កេនបណ្តាញណែតវើកដើម្បីស្វែងរក IP សកម្ម...', 'warn');
+                    setTimeout(() => {
+                        appendTermLog('រកឃើញឧបករណ៍សកម្ម (Active Hosts) ចំនួន ៣៖', 'success');
+                        appendTermLog('  -> 192.168.1.1 (Gateway Router) - ងាយរងគ្រោះកម្រិតទាប', 'info');
+                        appendTermLog('  -> 192.168.1.45 (Local Linux Server) - ងាយរងគ្រោះកម្រិតខ្ពស់ [Port 80, 22, 3306]', 'info');
+                        appendTermLog('  -> 192.168.1.100 (Windows Client PC) - ងាយរងគ្រោះកម្រិតមធ្យម', 'info');
+                        appendTermLog('អ្នកអាចសាកល្បងវាយប្រហារ 192.168.1.45 តាមរយៈបញ្ជា៖ <b class="text-white">exploit 192.168.1.45</b>', 'warn');
+                    }, 1500);
+                    break;
+                case 'exploit':
+                    if (args.length === 0) {
+                        appendTermLog('របៀបប្រើប្រាស់៖ exploit [IP_ADDRESS]', 'error');
+                        break;
+                    }
+                    if (args[0] === '192.168.1.45') {
+                        appendTermLog(`កំពុងវិភាគរកចន្លោះប្រហោងលើ ${args[0]}...`, 'warn');
+                        setTimeout(() => {
+                            appendTermLog('[!] រកឃើញចន្លោះប្រហោង Apache HTTP RCE (Remote Code Execution)', 'warn');
+                            appendTermLog('[+] កំពុងរៀបចំកូដវាយប្រហារ (Payload execution)...', 'info');
+                        }, 1000);
+                        setTimeout(() => {
+                            appendTermLog('[+] កំពុងបើកចំហរ Reverse Connection...', 'info');
+                            appendTermLog('[✓] ទទួលបាន Meterpreter Shell ជោគជ័យ!', 'success');
+                            appendTermLog(`[SYSTEM] ឥឡូវអ្នកជា៖ root@linux-target-server:/#`, 'success');
+                        }, 2500);
+                    } else {
+                        appendTermLog(`កំពុងព្យាយាមវាយប្រហារ ${args[0]}...`, 'warn');
+                        setTimeout(() => {
+                            appendTermLog('[-] ការវាយប្រហារបានបរាជ័យ៖ ប្រព័ន្ធគោលដៅមិនមានចន្លោះប្រហោងដែលស្គាល់ឡើយ ឬត្រូវបានការពារដោយ Firewall។', 'error');
+                        }, 1500);
+                    }
+                    break;
+                default:
+                    appendTermLog(`រកមិនឃើញពាក្យបញ្ជា "${baseCmd}" ឡើយ។ វាយពាក្យ 'help' ដើម្បីមើលពាក្យបញ្ជាទាំងអស់។`, 'error');
+            }
+        }
+
+
+        // ==========================================
+        // LABS MODULE LOGIC
+        // ==========================================
+        function openLab(labKey) {
+            const wrapper = document.getElementById('active-lab-wrapper');
+            const icon = document.getElementById('lab-icon');
+            const title = document.getElementById('lab-title');
+            const subtitle = document.getElementById('lab-subtitle');
+            const core = document.getElementById('lab-core-content');
+
+            wrapper.classList.remove('hidden');
+            wrapper.scrollIntoView({ behavior: 'smooth' });
+
+            if (labKey === 'sqli') {
+                icon.innerHTML = '<i class="fa-solid fa-database text-amber-400"></i>';
+                title.innerText = "មន្ទីរពិសោធន៍ SQL Injection (SQLi)";
+                subtitle.innerText = "រៀនអំពីការលួចទិន្នន័យពី Database តាមរយៈការបញ្ចូលកូដបោកបញ្ឆោត";
+                
+                core.innerHTML = `
+                    <div class="space-y-4 text-xs md:text-sm">
+                        <div class="bg-amber-950/20 border border-amber-900/40 p-4 rounded-lg text-amber-300">
+                            <strong>មេរៀនសង្ខេប៖</strong> កម្មវិធីដែលខ្វះការត្រួតពិនិត្យទិន្នន័យនាំចូល (Input Validation) អាចអនុញ្ញាតឱ្យ Hacker បញ្ចូលកូដទិន្នន័យ SQL ដើម្បីបោកប្រាស់ប្រព័ន្ធទិន្នន័យឱ្យបញ្ចេញទិន្នន័យសម្ងាត់។
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Target Web Interface -->
+                            <div class="bg-[#161b22] border border-gray-800 rounded-lg p-4 space-y-3">
+                                <h4 class="font-bold text-white text-xs uppercase text-gray-400">ផ្ទាំង Login គំរូរបស់ជនរងគ្រោះ</h4>
+                                <div>
+                                    <label class="block text-xs mb-1">Email / Username:</label>
+                                    <input type="text" id="sqli-username" value="admin' OR 1=1--" class="w-full bg-black border border-gray-700 rounded p-2 text-xs text-white monospace focus:outline-none focus:border-amber-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs mb-1">Password:</label>
+                                    <input type="text" value="anything" class="w-full bg-black border border-gray-700 rounded p-2 text-xs text-gray-500 monospace" disabled>
+                                </div>
+                                <button onclick="runSqliLab()" class="w-full py-2 bg-amber-600 hover:bg-amber-500 text-black font-bold text-xs rounded transition-all">
+                                    ចុច Login (វាយប្រហារ)
+                                </button>
+                            </div>
+
+                            <!-- Backend Query Simulation -->
+                            <div class="bg-black/50 border border-gray-800 rounded-lg p-4 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-bold text-white text-xs uppercase text-gray-400 mb-2">Backend SQL Query ដំណើរការ៖</h4>
+                                    <div class="bg-black p-3 rounded border border-gray-900 monospace text-xs text-cyan-400">
+                                        SELECT * FROM users WHERE username = '<span id="sqli-query-val" class="text-amber-400 font-bold">admin' OR 1=1--</span>' AND password = '...';
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-2">
+                                        ការប្រើប្រាស់ <code class="text-red-400 font-bold">' OR 1=1--</code> ធ្វើឱ្យលក្ខខណ្ឌ SQL ទៅជាពិតជានិច្ច (True) ហើយសញ្ញា <code class="text-red-400 font-bold">--</code> នឹងលុបកូដពិនិត្យលេខសម្ងាត់ចោល។
+                                    </p>
+                                </div>
+                                <div id="sqli-result" class="mt-4 p-3 rounded text-xs hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (labKey === 'metasploit') {
+                icon.innerHTML = '<i class="fa-solid fa-biohazard text-red-500"></i>';
+                title.innerText = "មន្ទីរពិសោធន៍ Metasploit Console";
+                subtitle.innerText = "សាកល្បងបញ្ជាប្រព័ន្ធ Metasploit ដើម្បីគ្រប់គ្រង Linux Web Server របស់ជនរងគ្រោះ";
+                
+                core.innerHTML = `
+                    <div class="space-y-4 text-xs md:text-sm">
+                        <div class="bg-red-950/20 border border-red-900/40 p-4 rounded-lg text-red-300">
+                            <strong>មេរៀនសង្ខេប៖</strong> Metasploit គឺជា Framework សម្បូរបែបដែលប្រមូលផ្តុំទៅដោយកូដវាយប្រហារ (Exploits) លើរាល់ឧបករណ៍ហួសសម័យកាល។
+                        </div>
+
+                        <div class="bg-[#0c0f16] border border-gray-800 rounded-lg p-4 space-y-4">
+                            <div class="monospace text-xs text-red-400 space-y-1" id="msf-console-output">
+                                <p class="text-gray-500">msfconsole initialized... ready for attack simulation</p>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <button onclick="runMsfStep(1)" id="msf-btn-1" class="py-2 px-3 bg-red-900/40 border border-red-700/50 hover:bg-red-900/60 text-white rounded text-xs monospace transition-colors">
+                                    Step 1: set payload
+                                </button>
+                                <button onclick="runMsfStep(2)" id="msf-btn-2" class="py-2 px-3 bg-gray-800 border border-gray-700 hover:bg-gray-700 text-gray-400 rounded text-xs monospace transition-colors" disabled>
+                                    Step 2: set RHOSTS
+                                </button>
+                                <button onclick="runMsfStep(3)" id="msf-btn-3" class="py-2 px-3 bg-gray-800 border border-gray-700 hover:bg-gray-700 text-gray-400 rounded text-xs monospace transition-colors" disabled>
+                                    Step 3: run exploit
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (labKey === 'phishing') {
+                icon.innerHTML = '<i class="fa-solid fa-fish text-sky-400"></i>';
+                title.innerText = "មន្ទីរពិសោធន៍ Phishing Campaign";
+                subtitle.innerText = "រៀនពីរបៀបដែល Hacker បង្កើតអន្ទាក់ និងវិធីសាស្ត្រមិនឱ្យចាញ់បោកគេ";
+                
+                core.innerHTML = `
+                    <div class="space-y-4 text-xs md:text-sm">
+                        <div class="bg-sky-950/20 border border-sky-900/40 p-4 rounded-lg text-sky-300">
+                            <strong>មេរៀនសង្ខេប៖</strong> ការវាយប្រហារ Phishing ភាគច្រើនជោគជ័យព្រោះជនរងគ្រោះមិនបានពិនិត្យមើល Domain Name ឬ URL នៃទំព័រវេបសាយឱ្យបានច្បាស់លាស់។
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Email View -->
+                            <div class="bg-[#161b22] border border-gray-800 rounded-lg p-4 space-y-3">
+                                <div class="border-b border-gray-800 pb-2">
+                                    <span class="text-gray-500 text-xs">From:</span> <span class="text-red-400 monospace text-xs">security-update@faceb00k-verify.com</span>
+                                    <br>
+                                    <span class="text-gray-500 text-xs">Subject:</span> <span class="text-white text-xs font-semibold">គណនីរបស់អ្នកនឹងត្រូវបិទចោលជាបន្ទាន់!</span>
+                                </div>
+                                <p class="text-xs text-gray-300 leading-relaxed">
+                                    គោរពអតិថិជន, ប្រព័ន្ធរបស់យើងបានរកឃើញសកម្មភាពខុសប្រក្រតី។ សូមចុចប៊ូតុងខាងក្រោមដើម្បីផ្ទៀងផ្ទាត់គណនីរបស់អ្នកឡើងវិញជាបន្ទាន់៖
+                                </p>
+                                <a href="#" onclick="clickPhishingLink(event)" class="inline-block px-4 py-2 bg-blue-600 text-white font-bold text-xs rounded hover:bg-blue-500 transition-all">
+                                    ផ្ទៀងផ្ទាត់គណនីរបស់អ្នកនៅទីនេះ
+                                </a>
+                            </div>
+
+                            <!-- Analysis Interface -->
+                            <div class="bg-black/50 border border-gray-800 rounded-lg p-4 flex flex-col justify-between min-h-[180px]">
+                                <div>
+                                    <h4 class="font-bold text-white text-xs uppercase text-gray-400 mb-2">តេស្តវិភាគសន្តិសុខ៖</h4>
+                                    <p id="phishing-analysis-text" class="text-xs text-gray-400">
+                                        សូមចុចលើ Link នៅក្នុងអ៊ីមែលក្លែងក្លាយខាងឆ្វេង ដើម្បីមើលការវិភាគរកចំណុចគួរឱ្យសង្ស័យ។
+                                    </p>
+                                </div>
+                                <div id="phishing-alert" class="hidden mt-4 p-3 rounded text-xs"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function closeLab() {
+            document.getElementById('active-lab-wrapper').classList.add('hidden');
+        }
+
+        // --- SQLi Lab Executer ---
+        function runSqliLab() {
+            const inputVal = document.getElementById('sqli-username').value;
+            const queryDisplay = document.getElementById('sqli-query-val');
+            const resultBox = document.getElementById('sqli-result');
+
+            queryDisplay.innerText = inputVal;
+            resultBox.classList.remove('hidden');
+
+            if (inputVal.includes("' OR 1=1--") || inputVal.includes("' or 1=1--")) {
+                resultBox.className = "mt-4 p-3 rounded text-xs bg-emerald-950/40 border border-emerald-800 text-emerald-300";
+                resultBox.innerHTML = `
+                    <strong>🔓 លទ្ធផល៖ ទទួលបានជោគជ័យ!</strong><br>
+                    ប្រព័ន្ធទិន្នន័យ (Database) ត្រូវបានបោកបញ្ឆោត។ អ្នកបានលួចចូលក្នុងគណនី <b>Administrator</b>!<br>
+                    <span class="text-gray-400 text-[10px]">ទិន្នន័យដកស្រង់៖ {username: "admin", role: "superuser", session_token: "99A2BDFA"}</span>
+                `;
+            } else {
+                resultBox.className = "mt-4 p-3 rounded text-xs bg-red-950/40 border border-red-800 text-red-300";
+                resultBox.innerHTML = `
+                    <strong>🔒 លទ្ធផល៖ ការពារបានល្អ!</strong><br>
+                    ទិន្នន័យបញ្ចូលគ្មានកូដបង្កប់គ្រោះថ្នាក់ SQL ទេ។ ប្រព័ន្ធបានបដិសេធការចូលក្នុងប្រព័ន្ធ។
+                `;
+            }
+        }
+
+        // --- Metasploit Lab Executer ---
+        let msfStep = 0;
+        function runMsfStep(step) {
+            const consoleOutput = document.getElementById('msf-console-output');
+            
+            if (step === 1) {
+                consoleOutput.innerHTML += `<p class="text-white">$ set payload linux/x64/meterpreter/reverse_tcp</p>`;
+                consoleOutput.innerHTML += `<p class="text-emerald-400">[+] PAYLOAD => linux/x64/meterpreter/reverse_tcp</p>`;
+                
+                document.getElementById('msf-btn-1').className = "py-2 px-3 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded text-xs monospace transition-colors cursor-not-allowed";
+                document.getElementById('msf-btn-1').disabled = true;
+
+                const btn2 = document.getElementById('msf-btn-2');
+                btn2.className = "py-2 px-3 bg-red-900/40 border border-red-700/50 hover:bg-red-900/60 text-white rounded text-xs monospace transition-colors";
+                btn2.disabled = false;
+            } else if (step === 2) {
+                consoleOutput.innerHTML += `<p class="text-white">$ set RHOSTS 192.168.1.45</p>`;
+                consoleOutput.innerHTML += `<p class="text-emerald-400">[+] RHOSTS => 192.168.1.45</p>`;
+
+                document.getElementById('msf-btn-2').className = "py-2 px-3 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded text-xs monospace transition-colors cursor-not-allowed";
+                document.getElementById('msf-btn-2').disabled = true;
+
+                const btn3 = document.getElementById('msf-btn-3');
+                btn3.className = "py-2 px-3 bg-red-900/40 border border-red-700/50 hover:bg-red-900/60 text-white rounded text-xs monospace transition-colors";
+                btn3.disabled = false;
+            } else if (step === 3) {
+                consoleOutput.innerHTML += `<p class="text-white">$ exploit</p>`;
+                consoleOutput.innerHTML += `<p class="text-yellow-400">[*] Exploit started on target 192.168.1.45...</p>`;
+                consoleOutput.innerHTML += `<p class="text-yellow-400">[*] Sending stage (3012 bytes) to target...</p>`;
+                
+                setTimeout(() => {
+                    consoleOutput.innerHTML += `<p class="text-emerald-300 font-bold">[✓] Meterpreter session 1 opened (10.0.0.1:4444 -> 192.168.1.45:48532)</p>`;
+                    consoleOutput.innerHTML += `<p class="text-emerald-300">meterpreter > getuid<br>Server username: root</p>`;
+                }, 1500);
+
+                document.getElementById('msf-btn-3').className = "py-2 px-3 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded text-xs monospace transition-colors cursor-not-allowed";
+                document.getElementById('msf-btn-3').disabled = true;
+            }
+        }
+
+        // --- Phishing Lab Executer ---
+        function clickPhishingLink(e) {
+            e.preventDefault();
+            const analysis = document.getElementById('phishing-analysis-text');
+            const alertBox = document.getElementById('phishing-alert');
+
+            analysis.innerHTML = `
+                <div class="space-y-3">
+                    <p class="text-red-400 font-bold"><i class="fa-solid fa-triangle-exclamation"></i> នេះជាអន្ទាក់ Phishing ព្រោះមានសញ្ញាសង្ស័យដូចខាងក្រោម៖</p>
+                    <ul class="list-disc pl-4 space-y-1 text-xs">
+                        <li><strong>Domain ក្លែងក្លាយ៖</strong> <code class="bg-gray-800 text-white px-1">faceb00k-verify.com</code> (ប្រើលេខ 00 ជំនួសអក្សរ oo)។</li>
+                        <li><strong>ជំរុញឱ្យភ័យខ្លាច៖</strong> ប្រើយុទ្ធសាស្ត្របំភ័យជនរងគ្រោះថាគណនីនឹងត្រូវបិទភ្លាមៗ។</li>
+                        <li><strong>Link នាំទៅវេបសាយផ្សេង៖</strong> មិនមែននាំទៅកាន់ <code class="bg-emerald-950 text-emerald-400 px-1">facebook.com</code> ពិតប្រាកដទេ។</li>
+                    </ul>
+                </div>
+            `;
+
+            alertBox.classList.remove('hidden');
+            alertBox.className = "mt-4 p-3 rounded text-xs bg-red-950/40 border border-red-800 text-red-300";
+            alertBox.innerHTML = `
+                <strong>⚠️ ប្រុងប្រយ័ត្នខ្ពស់៖</strong> <br>
+                មិនត្រូវវាយលេខសម្ងាត់របស់អ្នកលើទំព័រណាដែលមាន URL សង្ស័យឡើយ! គួរតែពិនិត្យ Domain Name (HTTPS) ជានិច្ច។
+            `;
+        }
+
+        // ==========================================
+        // KNOWLEDGE BASE DOCUMENTATION DATA
+        // ==========================================
+        const documentationData = {
+            intro: `
+                <h3 class="text-lg font-bold text-white mb-2">📚 ១. សេចក្តីផ្តើមអំពីពិភព Hacking</h3>
+                <p class="text-xs md:text-sm text-gray-300 leading-relaxed">
+                    Hacking មិនមែនតែងតែជាអំពើខុសច្បាប់នោះឡើយ។ វាជាវិទ្យាសាស្ត្រនៃការយល់ដឹងអំពីប្រព័ន្ធកុំព្យូទ័រ ដើម្បីកែលម្អសុវត្ថិភាព។ 
+                </p>
+                <div class="bg-[#161b22] p-4 rounded-lg border border-gray-800 space-y-2 mt-4 text-xs">
+                    <strong class="text-emerald-400">ប្រភេទរបស់ Hacker៖</strong>
+                    <ul class="list-disc pl-4 space-y-1.5 text-gray-400">
+                        <li><strong class="text-white">White Hat (Ethical):</strong> Hacker ការពារ និងជួយពង្រឹងសន្តិសុខប្រព័ន្ធស្របច្បាប់។</li>
+                        <li><strong class="text-white">Black Hat (Cybercriminal):</strong> Hacker លួចចូលប្រព័ន្ធខុសច្បាប់ដើម្បីបំផ្លាញ ឬលួចទ្រព្យសម្បត្តិ។</li>
+                        <li><strong class="text-white">Grey Hat:</strong> Hacker ដែលលួចចូលប្រព័ន្ធដោយគ្មានការអនុញ្ញាត តែគ្មានចេតនាអាក្រក់បំផ្លាញអ្វីឡើយ។</li>
+                    </ul>
+                </div>
+            `,
+            recon: `
+                <h3 class="text-lg font-bold text-white mb-2">🔍 ២. ដំណាក់កាលប្រមូលទិន្នន័យ (Recon)</h3>
+                <p class="text-xs md:text-sm text-gray-300 leading-relaxed">
+                    រាល់ការវាយប្រហារទាំងអស់ ត្រូវផ្តើមចេញពីការប្រមូលព័ត៌មាន (Reconnaissance)។ Hacker ចំណាយពេលរហូតដល់ទៅ ៧០% នៃគម្រោង ដើម្បីសិក្សា និងប្រមូលទិន្នន័យពីគោលដៅ។
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 text-xs">
+                    <div class="bg-[#161b22] p-3 rounded border border-gray-800">
+                        <strong class="text-emerald-400">Passive Recon (អកម្ម)</strong>
+                        <p class="text-gray-400 text-[11px] mt-1">ការប្រមូលព័ត៌មានដោយមិនទាក់ទងផ្ទាល់ជាមួយប្រព័ន្ធគោលដៅ ដូចជាការស្វែងរកលើ Google, Whois, ឬ LinkedIn របស់បុគ្គលិក។</p>
+                    </div>
+                    <div class="bg-[#161b22] p-3 rounded border border-gray-800">
+                        <strong class="text-emerald-400">Active Recon (សកម្ម)</strong>
+                        <p class="text-gray-400 text-[11px] mt-1">ការប្រមូលព័ត៌មានដោយទាក់ទងប្រព័ន្ធផ្ទាល់ ដូចជាការផ្ញើ packets ទៅស្កេន ports ដោយប្រើប្រាស់ឧបករណ៍ Nmap។</p>
+                    </div>
+                </div>
+            `,
+            attacks: `
+                <h3 class="text-lg font-bold text-white mb-2">🔥 ៣. វិធីសាស្ត្រវាយប្រហារដ៏គ្រោះថ្នាក់</h3>
+                <p class="text-xs md:text-sm text-gray-300 leading-relaxed">
+                    មានវិធីសាស្ត្រជាច្រើនដែល Hacker ប្រើប្រាស់ដើម្បីជ្រៀតចូលប្រព័ន្ធរបស់ជនរងគ្រោះ៖
+                </p>
+                <ul class="space-y-3 mt-4 text-xs">
+                    <li class="bg-[#161b22] p-3 rounded border border-gray-800">
+                        <strong class="text-red-400">SQL Injection:</strong> បញ្ចូលកូដ database តាមប្រឡោះបំពេញព័ត៌មានដើម្បីលួចទិន្នន័យ។
+                    </li>
+                    <li class="bg-[#161b22] p-3 rounded border border-gray-800">
+                        <strong class="text-red-400">Phishing Email:</strong> ផ្ញើ Email ក្លែងបន្លំពីធនាគារ ឬក្រុមហ៊ុនដើម្បីលួច Password។
+                    </li>
+                    <li class="bg-[#161b22] p-3 rounded border border-gray-800">
+                        <strong class="text-red-400">Ransomware (មេរោគចាប់ជម្រិត):</strong> ចាក់សោរឯកសារលើកុំព្យូទ័រទាំងអស់ ហើយទារប្រាក់ជាកាក់ឌីជីថល (Bitcoin)។
+                    </li>
+                </ul>
+            `,
+            defense: `
+                <h3 class="text-lg font-bold text-white mb-2">🛡️ ៤. យុទ្ធសាស្ត្រការពារសន្តិសុខប្រព័ន្ធ</h3>
+                <p class="text-xs md:text-sm text-gray-300 leading-relaxed">
+                    វិធានការសំខាន់បំផុត ដើម្បីការពារខ្លួនអ្នក និងស្ថាប័នរបស់អ្នកពីការគំរាមកំហែងសាយប័រ៖
+                </p>
+                <div class="space-y-2 mt-4 text-xs text-gray-300">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-square-check text-emerald-400"></i>
+                        <span><strong>Multi-Factor Authentication (MFA):</strong> បើកដំណើរការការបញ្ជាក់ពីរតង់ជានិច្ច។</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-square-check text-emerald-400"></i>
+                        <span><strong>Keep System Updated:</strong> ធ្វើបច្ចុប្បន្នភាពប្រព័ន្ធប្រតិបត្តិការ និងកម្មវិធីជានិច្ច។</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-square-check text-emerald-400"></i>
+                        <span><strong>Never Click Suspicious Links:</strong> កុំចុចលើតំណភ្ជាប់ប្លែកៗដែលផ្ញើតាមសារ ឬ Email។</span>
+                    </div>
+                </div>
+            `
+        };
+
+        function showDoc(key) {
+            document.querySelectorAll('.doc-btn').forEach(btn => {
+                btn.className = "doc-btn w-full text-left p-3 rounded-lg bg-gray-900 text-gray-300 border border-gray-800 hover:bg-gray-800 transition-all font-semibold text-sm";
+            });
+
+            event.currentTarget.className = "doc-btn w-full text-left p-3 rounded-lg bg-emerald-950/20 text-emerald-400 border border-emerald-800/50 hover:bg-emerald-950/30 transition-all font-semibold text-sm";
+
+            document.getElementById('doc-content-area').innerHTML = documentationData[key];
+        }
+
+        // Initialize default doc view on load
+        showDoc('intro');
+
+
+        // ==========================================
+        // EXTENDED QUIZ MODULE LOGIC
+        // ==========================================
+        const advancedQuizData = [
+            {
+                question: "តើគោលគំនិតចម្បងនៃ 'Ethical Hacking' គឺជាអ្វី?",
+                answers: ["លួចទិន្នន័យដើម្បីប្រាក់", "ស្វែងរកចំណុចខ្សោយដើម្បីការពារ", "បំផ្លាញម៉ាស៊ីនបម្រើប្រព័ន្ធ", "បង្កើតមេរោគចាប់ជំរិត"],
+                correct: 1,
+                explain: "Ethical Hacking ធ្វើឡើងដើម្បីស្វែងរកចន្លោះប្រហោង និងកែលម្អប្រព័ន្ធការពារសន្តិសុខឱ្យកាន់តែរឹងមាំ។"
+            },
+            {
+                question: "តើពិធីការ (Protocol) មួយណាដែលបញ្ជូនទិន្នន័យដោយគ្មានសុវត្ថិភាព (Plaintext)?",
+                answers: ["HTTPS", "SSH", "SFTP", "HTTP"],
+                correct: 3,
+                explain: "HTTP បញ្ជូនទិន្នន័យជាអក្សរធម្មតាគ្មានកូដការពារ ធ្វើឱ្យងាយស្រួលនឹងត្រូវលួចស្តាប់ (Sniffing)។"
+            },
+            {
+                question: "តើឧបករណ៍មួយណាដែលប្រើសម្រាប់ស្ទាក់ចាប់ និងវិភាគកញ្ចប់ព័ត៌មាន (Packet Sniffer) ក្នុងណែតវើក?",
+                answers: ["Wireshark", "Metasploit", "Nmap", "John the Ripper"],
+                correct: 0,
+                explain: "Wireshark គឺជាឧបករណ៍សម្រាប់វិភាគចរាចរណ៍បណ្តាញព័ត៌មានវិទ្យា (Network Protocol Analyzer) លំដាប់ថ្នាក់ពិភពលោក។"
+            },
+            {
+                question: "តើការវាយប្រហារប្រភេទណាដែលបញ្ចូលកូដទិន្នន័យដើម្បីគ្រប់គ្រង Database Server?",
+                answers: ["Phishing", "SQL Injection", "DDoS", "Cross-Site Scripting"],
+                correct: 1,
+                explain: "SQL Injection គឺជាការបញ្ចូលកូដ SQL តាមទម្រង់បញ្ចូល ដើម្បីវាយប្រហារទៅកាន់ Database ប្រព័ន្ធ។"
+            },
+            {
+                question: "តើពាក្យ 'MFA' តំណាងឱ្យអ្វី?",
+                answers: ["Multi-Factor Authentication", "Main File Archiver", "My Firewall Agency", "Multi-Filter Attack"],
+                correct: 0,
+                explain: "MFA គឺ Multi-Factor Authentication ដែលជាយន្តការផ្ទៀងផ្ទាត់គណនីលើសពីមួយជម្រើស (ដូចជាការផ្ញើកូដទៅទូរស័ព្ទដៃ)។"
+            },
+            {
+                question: "តើអ្វីទៅជា 'Zero-Day Vulnerability'?",
+                answers: ["ចន្លោះប្រហោងដែលមិនទាន់រកឃើញដំណោះស្រាយការពារ", "មេរោគដែលឆ្លងរាលដាលក្នុងរយៈពេល ០ ថ្ងៃ", "ប្រព័ន្ធការពារដែលឥតគិតថ្លៃ", "ការវាយប្រហារក្នុងថ្ងៃចុងសប្តាហ៍"],
+                correct: 0,
+                explain: "Zero-Day គឺជាចន្លោះប្រហោងសុវត្ថិភាពថ្មី ដែលទើបនឹងរកឃើញ និងមិនទាន់មានដំណោះស្រាយការបិទចន្លោះប្រហោងនោះនៅឡើយ។"
+            },
+            {
+                question: "តើប្រព័ន្ធប្រតិបត្តិការ (OS) មួយណាពេញនិយមបំផុតសម្រាប់ការធ្វើ Penetration Testing?",
+                answers: ["Windows", "MacOS", "Kali Linux", "CentOS"],
+                correct: 2,
+                explain: "Kali Linux មានបំពាក់ទៅដោយឧបករណ៍ និងកម្មវិធីសម្រាប់តេស្តសាកល្បងរកចន្លោះប្រហោងរាប់រយមុខស្រាប់ៗ។"
+            },
+            {
+                question: "តើការវាយប្រហារបែប DDoS មានគោលដៅចម្បងដើម្បីអ្វី?",
+                answers: ["លួចទិន្នន័យ", "ចម្លងមេរោគ", "ធ្វើឱ្យប្រព័ន្ធគាំង ឬដំណើរការលែងកើត", "បោកបញ្ឆោតយកលេខសម្ងាត់"],
+                correct: 2,
+                explain: "DDoS (Distributed Denial of Service) បញ្ជូនចរាចរណ៍ដ៏ច្រើនលើសលប់ ដើម្បីធ្វើឱ្យ Server គាំង ឬលែងដំណើរការ។"
+            },
+            {
+                question: "តើអ្វីជាគោលបំណងនៃ 'Ransomware'?",
+                answers: ["លួចកែប្រែ UI វេបសាយ", "ចាក់សោរឯកសារកុំព្យូទ័រដើម្បីជំរិតទារប្រាក់", "ស្កេន IP ស្វ័យប្រវត្តិ", "ពង្រឹងសន្តិសុខ Network"],
+                correct: 1,
+                explain: "Ransomware គឺជាមេរោគចាប់ជម្រិតដែលធ្វើការកូដនីយកម្មចាក់សោរឯកសារ ហើយទារប្រាក់ជាកាក់ឌីជីថលជាថ្នូរនឹងការដោះសោរ។"
+            },
+            {
+                question: "តើបុគ្គលណាដែលលួចចូលប្រព័ន្ធដោយគ្មានការអនុញ្ញាត ក្នុងគោលបំណងបំផ្លាញ និងលួចទិន្នន័យ?",
+                answers: ["White Hat Hacker", "Gray Hat Hacker", "Black Hat Hacker", "Security Researcher"],
+                correct: 2,
+                explain: "Black Hat Hacker គឺជាអ្នកវាយប្រហារដែលមានបំណងអាក្រក់ បំផ្លាញ ឬលួចយកផលប្រយោជន៍ផ្ទាល់ខ្លួនដោយខុសច្បាប់។"
+            }
+        ];
+
+        let quizIndex = 0;
+        let quizScore = 0;
+
+        function beginTest() {
+            document.getElementById('quiz-starter').classList.add('hidden');
+            document.getElementById('quiz-result-dashboard').classList.add('hidden');
+            document.getElementById('quiz-core-ui').classList.remove('hidden');
+
+            quizIndex = 0;
+            quizScore = 0;
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const data = advancedQuizData[quizIndex];
+            document.getElementById('quiz-question-index').innerText = quizIndex + 1;
+            document.getElementById('quiz-live-score').innerText = quizScore;
+            document.getElementById('quiz-question-text').innerText = data.question;
+
+            // Bar update
+            const percentage = ((quizIndex + 1) / advancedQuizData.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${percentage}%`;
+
+            const container = document.getElementById('quiz-answers-grid');
+            container.innerHTML = '';
+
+            data.answers.forEach((ans, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full p-4 bg-[#161b22] hover:bg-[#21262d] text-white rounded-xl text-left text-xs md:text-sm transition-all border border-gray-800 flex justify-between items-center focus:outline-none";
+                btn.innerHTML = `<span>${ans}</span> <i class="fa-regular fa-circle text-gray-500"></i>`;
+                btn.onclick = () => chooseQuizAnswer(idx, btn);
+                container.appendChild(btn);
+            });
+
+            document.getElementById('quiz-explain-box').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function chooseQuizAnswer(idx, btn) {
+            const data = advancedQuizData[quizIndex];
+            const explain = document.getElementById('quiz-explain-box');
+            explain.classList.remove('hidden');
+
+            const allButtons = document.querySelectorAll('#quiz-answers-grid button');
+            allButtons.forEach(b => b.disabled = true);
+
+            if (idx === data.correct) {
+                quizScore++;
+                btn.className = "w-full p-4 bg-emerald-950/40 border-emerald-500 text-emerald-300 rounded-xl text-left text-xs md:text-sm transition-all border flex justify-between items-center font-bold";
+                btn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-400 text-lg";
+                explain.innerHTML = `<span class="text-emerald-400 font-bold"><i class="fa-solid fa-check mr-1"></i> ត្រឹមត្រូវ!</span> <span>${data.explain}</span>`;
+            } else {
+                btn.className = "w-full p-4 bg-red-950/40 border-red-500 text-red-300 rounded-xl text-left text-xs md:text-sm transition-all border flex justify-between items-center font-bold";
+                btn.querySelector('i').className = "fa-solid fa-circle-xmark text-red-400 text-lg";
+                
+                // Show correct one
+                const correctBtn = allButtons[data.correct];
+                correctBtn.className = "w-full p-4 bg-emerald-950/30 border-emerald-800 text-emerald-400 rounded-xl text-left text-xs md:text-sm transition-all border flex justify-between items-center";
+                correctBtn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-400";
+                
+                explain.innerHTML = `<span class="text-red-400 font-bold"><i class="fa-solid fa-circle-exclamation mr-1"></i> ខុសហើយ!</span> <span>${data.explain}</span>`;
+            }
+
+            document.getElementById('quiz-live-score').innerText = quizScore;
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function advanceQuiz() {
+            quizIndex++;
+            if (quizIndex < advancedQuizData.length) {
+                renderQuizQuestion();
+            } else {
+                showFinalResults();
+            }
+        }
+
+        function showFinalResults() {
+            document.getElementById('quiz-core-ui').classList.add('hidden');
+            document.getElementById('quiz-result-dashboard').classList.remove('hidden');
+
+            document.getElementById('final-score-display').innerText = `${quizScore} / ${advancedQuizData.length}`;
+
+            const statusMsg = document.getElementById('final-status-msg');
+            const certForm = document.getElementById('cert-form-area');
+
+            if (quizScore >= 8) {
+                statusMsg.innerHTML = `🌟 <strong class="text-emerald-400">អបអរសាទរ! អ្នកបានឆ្លងកាត់ការវាយតម្លៃដោយជោគជ័យ!</strong><br>សូមបញ្ចូលឈ្មោះរបស់អ្នកខាងក្រោមដើម្បីទទួលបានវិញ្ញាបនបត្រឌីជីថលបញ្ចប់ការសិក្សា។`;
+                certForm.classList.remove('hidden');
+            } else {
+                statusMsg.innerHTML = `⚠️ <strong>អ្នកឆ្លើយត្រូវតែ ${quizScore} ប៉ុណ្ណោះ (ត្រូវការយ៉ាងតិច ៨/១០)។</strong><br>សូមអានមេរៀន និងលេងក្នុងមន្ទីរពិសោធន៍ឡើងវិញ ដើម្បីពង្រឹងចំណេះដឹង។`;
+                certForm.classList.add('hidden');
+            }
+        }
+
+        function claimCertificate() {
+            let userName = document.getElementById('cert-user-name').value.trim();
+            if (!userName) userName = "សិក្ខាកាមឆ្នើម";
+
+            document.getElementById('cert-recipient-name').innerText = userName;
+            document.getElementById('quiz-certificate-card').classList.remove('hidden');
+            document.getElementById('quiz-certificate-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function restartTest() {
+            document.getElementById('quiz-result-dashboard').classList.add('hidden');
+            document.getElementById('quiz-starter').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
